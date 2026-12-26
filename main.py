@@ -27,7 +27,7 @@ with open('accel_data.csv', newline='') as csvfile:
 
 dt = 0.01
 angle = 0
-A = 0.5
+A = 0.9
 accel_angle = []
 for accel in accel_arr:
     accel_angle.append(math.atan2(float(accel[2]), float(accel[3])))
@@ -38,8 +38,9 @@ for gyro in gyro_arr:
 
 # actual filter calculations
 for x in range(6097):
-    print(angle, "\n")
-    angle = A * (angle + gyro_angle[x] * dt) + (1-A) * accel_angle[x]
+    angle_pred = angle + gyro_angle[x] *dt
+    print("Prediction: ", angle_pred, " Measured: ", accel_angle[x], " Actual: ",angle, "\n")
+    angle = A * (angle_pred) + (1-A) * accel_angle[x]
     with open("output.txt", "a") as f:
         f.write(str(angle))
         #f.write("\n")
