@@ -8,7 +8,7 @@ import numpy as np
 rows, cols = 3,4
 i = 0
 gyro_arr = []
-with open('Gyro_orthog.csv', newline='') as csvfile:
+with open('Gyro_53.csv', newline='') as csvfile:
     spamreader = csv.reader(csvfile, delimiter=',', quotechar='|')
     for row in spamreader:
         if i == 0:
@@ -18,7 +18,7 @@ with open('Gyro_orthog.csv', newline='') as csvfile:
 
 i = 0
 accel_arr = []
-with open('Accel_orthog.csv', newline='') as csvfile:
+with open('Accel_53.csv', newline='') as csvfile:
     spamreader = csv.reader(csvfile, delimiter=',',quotechar='|')
     for row in spamreader:
         if i == 0:
@@ -31,7 +31,7 @@ with open('Accel_orthog.csv', newline='') as csvfile:
 A = 0.9
 first = True
 accel_angle = []
-for x in range (5874):
+for x in range (7046):
     accel_angle.append(math.atan2(float(accel_arr[x][2]), float(accel_arr[x][3]))) 
 
 gyro_angle = []
@@ -40,14 +40,14 @@ for gyro in gyro_arr:
 
 # actual filter calculations
 angle = accel_angle[0]  # start from the first accelerometer reading instead of 0
-x_filter = np.array([float(row[0]) for row in gyro_arr[:6097]])  # time (s)
+x_filter = np.array([float(row[0]) for row in gyro_arr[:7046]])  # time (s)
 y_filter = np.array([])
 y_accel = np.array([])
 y_gyro = np.array([])
 gyro_only = accel_angle[0]  # gyro integrated by itself, never corrected by the accelerometer
 
 with open("output.txt", "w") as f:
-    for x in range(5874):
+    for x in range(7046):
         if x == 0:
             dt_accel = 0.01
         else:
