@@ -46,7 +46,7 @@ y_accel = np.array([])
 y_gyro = np.array([])
 gyro_only = accel_angle[0]  # gyro integrated by itself, never corrected by the accelerometer
 
-with open("output.txt", "w") as f:
+with open("output_py.txt", "w") as f:
     for x in range(7046):
         if x == 0:
             dt_accel = 0.01
